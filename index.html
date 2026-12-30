@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taniya G. — Presentation Designer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#101a2a;
+  --cream:#f5f3e9;
+  --ink:#15231f;
+  --lime:#d5f45b;
+  --blue:#6688f4;
+  --line:rgba(21,35,31,.18);
+  --mono:'DM Mono',monospace;
+  --sans:'DM Sans',sans-serif;
+}
+
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--sans);
+  cursor:none;
+}
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
+
+/* CURSOR */
+
+.cursor {
+  position:fixed;
+  z-index:99;
+  width:14px;
+  height:14px;
+  border:1px solid var(--lime);
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate3d(-50%,-50%,0);
+  transition:width .15s ease,height .15s ease,background .15s ease;
+  will-change:transform;
+  mix-blend-mode:difference;
+}
+.cursor.big {
+  width:42px;
+  height:42px;
+  background:var(--lime);
+}
+
+/* HEADER */
+
+header {
+  height:82px;
+  position:fixed;
+  z-index:20;
+  inset:0 0 auto;
+  background:rgba(16,26,42,.97);
+  color:#f8f8f5;
+  border-bottom:1px solid #2b3545;
+  display:flex;
+  align-items:center;
+  padding:0 max(calc((100vw - 1360px)/2),6%);
+  justify-content:space-between;
+}
+
+.logo {
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+.logo span {color:var(--lime)}
+
+nav {
+  display:flex;
+  gap:34px;
+  align-items:center;
+  font:12px var(--mono);
+  color:#c0c8d4;
+}
+nav a:hover {color:var(--lime)}
+
+.talk {
+  border:1px solid #344153;
+  padding:17px 22px;
+  border-radius:5px;
+  font:500 14px var(--mono);
+  letter-spacing:.1em;
+}
+.talk:hover {
+  background:var(--lime);
+  color:var(--navy);
+}
+
+/* HERO */
+
+.hero {
+  min-height:850px;
+  background:var(--navy);
+  color:#f7f8fa;
+  padding:190px max(calc((100vw - 1360px)/2),6%) 70px;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:5%;
+  align-items:center;
+  overflow:hidden;
+}
+
+.kicker,.eyebrow {
+  font:12px var(--mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.kicker {
+  color:var(--lime);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.kicker:before,.eyebrow:before {
+  content:"";
+  width:26px;
+  height:1px;
+  background:var(--lime);
+  display:inline-block;
+}
+
+h1 {
+  font-size:clamp(64px,6vw,102px);
+  line-height:.99;
+  letter-spacing:-.075em;
+  margin:38px 0 30px;
+  font-weight:700;
+}
+h1 em {
+  font-style:normal;
+  color:var(--lime);
+}
+
+.hero-copy {
+  font-size:19px;
+  line-height:1.65;
+  color:#c3ccda;
+  max-width:650px;
+}
+
+.actions {
+  display:flex;
+  gap:14px;
+  margin-top:38px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  padding:18px 23px;
+  border-radius:4px;
+  font-weight:700;
+  font-size:14px;
+  display:inline-flex;
+  gap:15px;
+  align-items:center;
+  transition:transform .25s;
+}
+.btn:hover {transform:translateY(-4px)}
+.primary {
+  background:var(--lime);
+  color:var(--navy);
+}
+.secondary {
+  border:1px solid #526071;
+  color:#fff;
+}
+
+.hero-tags {
+  font:11px var(--mono);
+  color:#8997aa;
+  margin-top:40px;
+}
+
+.deck-wrap {
+  position:relative;
+  min-height:500px;
+  display:grid;
+  place-items:center;
+}
+
+.deck-shadow {
+  position:absolute;
+  width:80%;
+  height:70%;
+  background:#24375e;
+  transform:rotate(-5deg) translate(-12px,-5px);
+}
+
+.deck {
+  position:relative;
+  width:min(100%,570px);
+  aspect-ratio:1.18;
+  background:#edf0f4;
+  color:#101a2a;
+  border-radius:6px;
+  padding:34px 38px;
+  transform:rotate(3deg);
+  box-shadow:0 28px 70px #0005;
+  transition:transform .5s;
+}
+.deck:hover {transform:rotate(0) translateY(-8px)}
+
+.deck-top {
+  display:flex;
+  justify-content:space-between;
+  font:10px var(--mono);
+  letter-spacing:.08em;
+}
+
+.deck h2 {
+  font-size:clamp(27px,3vw,43px);
+  line-height:1.02;
+  letter-spacing:-.06em;
+  margin:55px 0 16px;
+}
+.deck h2 span {color:var(--blue)}
+.deck p {
+  font-size:12px;
+  color:#667181;
+  max-width:260px;
+  line-height:1.5;
+}
+
+.bars {
+  height:100px;
+  display:flex;
+  align-items:end;
+  gap:10px;
+  margin-top:42px;
+}
+.bars i {
+  display:block;
+  flex:1;
+  background:var(--blue);
+  height:42%;
+  border-radius:2px 2px 0 0;
+  animation:rise 1s both;
+}
+.bars i:nth-child(2) {height:68%;animation-delay:.1s}
+.bars i:nth-child(3) {height:55%;animation-delay:.2s}
+.bars i:nth-child(4) {
+  height:91%;
+  background:var(--lime);
+  animation-delay:.3s;
+}
+.bars i:nth-child(5) {height:62%;animation-delay:.4s}
+
+@keyframes rise {
+  from {transform:scaleY(.1);transform-origin:bottom}
+  to {transform:scaleY(1);transform-origin:bottom}
+}
+
+.deck-foot {
+  display:flex;
+  justify-content:space-between;
+  border-top:1px solid #cbd1d9;
+  padding-top:13px;
+  margin-top:30px;
+  font:9px var(--mono);
+  color:#7b8592;
+}
+
+.sticker {
+  position:absolute;
+  right:0;
+  bottom:8%;
+  background:var(--lime);
+  color:var(--navy);
+  width:118px;
+  height:118px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.1;
+  transform:rotate(10deg);
+}
+
+/* STATS */
+
+.stats {
+  background:var(--navy);
+  color:#f5f6f8;
+  padding:24px max(calc((100vw - 1360px)/2),6%) 30px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+  border-top:1px solid #2b3545;
+}
+
+.stat {
+  padding:0 24px;
+  border-right:1px solid #344052;
+}
+.stat:first-child {padding-left:0}
+.stat:last-child {border:0}
+.stat strong {
+  display:block;
+  color:var(--lime);
+  font-size:23px;
+}
+.stat small {
+  display:block;
+  color:#aab5c5;
+  font-size:11px;
+  margin-top:5px;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding:125px max(calc((100vw - 1360px)/2),6%);
+}
+
+.eyebrow {color:#778078}
+.eyebrow:before {
+  background:#e37f70;
+  margin-right:10px;
+}
+
+/* ABOUT */
+
+.about {
+  display:grid;
+  grid-template-columns:.75fr 1.25fr;
+  gap:8%;
+  align-items:center;
+}
+
+.about-photo-placeholder {
+  width:min(100%,360px);
+  aspect-ratio:4/5;
+  min-height:330px;
+  position:relative;
+  overflow:hidden;
+  background:#e1e5d8;
+  border:1px solid #c7cdbf;
+}
+
+.about-photo-placeholder:before {
+  content:"";
+  position:absolute;
+  inset:13px;
+  border:1px dashed #87998a;
+  pointer-events:none;
+  z-index:2;
+}
+
+.about-photo-placeholder img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 35%;
+}
+
+.about-content {min-width:0}
+
+.about-heading {
+  font-size:clamp(34px,4.2vw,58px);
+  line-height:1.08;
+  letter-spacing:-.055em;
+  font-weight:600;
+  margin:0 0 24px;
+}
+
+.about-copy {
+  font-size:clamp(21px,2.5vw,31px);
+  line-height:1.45;
+  letter-spacing:-.035em;
+  font-weight:400;
+  max-width:980px;
+  margin:0;
+}
+
+/* SELECTED WORK */
+
+.work {background:#e9eadf}
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:45px;
+}
+
+.section-head h2 {
+  font-size:clamp(48px,6vw,78px);
+  line-height:.98;
+  letter-spacing:-.07em;
+  margin:20px 0 0;
+}
+
+.filters {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:34px 0 28px;
+}
+
+.filter {
+  border:1px solid #aeb4a9;
+  background:transparent;
+  border-radius:30px;
+  padding:11px 17px;
+  font:10px var(--mono);
+  text-transform:uppercase;
+  transition:.25s;
+}
+
+.filter:hover,.filter.active {
+  background:var(--ink);
+  color:var(--lime);
+  border-color:var(--ink);
+}
+
+.projects {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+/* FULL BACKGROUND PROJECT CARDS */
+
+.project {
+  min-height:390px;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:26px;
+  color:#fff;
+  background:#26384a;
+  cursor:pointer;
+  transition:transform .3s,box-shadow .3s;
+}
+
+.project:hover {
+  transform:translateY(-6px);
+  box-shadow:0 18px 38px #101a2a30;
+}
+
+ .project.hide {display:none}
+
+/* VIEW MORE PROJECTS */
+.view-more-wrap {
+  display:flex;
+  justify-content:center;
+  margin-top:38px;
+}
+.view-more-btn {
+  border:1px solid var(--ink);
+  background:transparent;
+  color:var(--ink);
+  padding:15px 28px;
+  font:11px var(--mono);
+  letter-spacing:.08em;
+  cursor:pointer;
+  transition:background .25s,color .25s;
+}
+.view-more-btn:hover {
+  background:var(--ink);
+  color:var(--lime);
+}
+.view-more-btn:focus-visible {
+  outline:3px solid var(--blue);
+  outline-offset:4px;
+}
+
+.project-bg {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  transition:transform .6s ease;
+}
+
+.project:hover .project-bg {
+  transform:scale(1.06);
+}
+
+/* Dark overlay keeps text readable */
+
+.project::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(
+    90deg,
+    rgba(8,18,28,.82) 0%,
+    rgba(8,18,28,.55) 52%,
+    rgba(8,18,28,.18) 100%
+  );
+}
+
+.project-meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:relative;
+  z-index:1;
+  font:10px var(--mono);
+  letter-spacing:.06em;
+  color:#fff;
+}
+
+.project h3 {
+  position:relative;
+  z-index:1;
+  font-size:clamp(32px,4vw,55px);
+  letter-spacing:-.065em;
+  line-height:.98;
+  margin:28px 0 12px;
+  max-width:430px;
+  color:#fff;
+}
+
+.project p {
+  position:relative;
+  z-index:1;
+  font-size:13px;
+  max-width:330px;
+  line-height:1.5;
+  color:rgba(255,255,255,.88);
+}
+
+.project .open {
+  position:absolute;
+  bottom:24px;
+  left:26px;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 16px;
+  border:1px solid rgba(255,255,255,.75);
+  background:rgba(16,26,42,.18);
+  color:#fff;
+  font:11px var(--mono);
+  letter-spacing:.04em;
+  transition:background .25s,color .25s,border-color .25s;
+}
+
+.project:hover .open {
+  background:var(--lime);
+  color:var(--navy);
+  border-color:var(--lime);
+}
+
+.project:focus-visible {
+  outline:3px solid var(--lime);
+  outline-offset:4px;
+}
+
+/* PROJECT POPUP */
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#07101ddd;
+  z-index:50;
+  display:none;
+  place-items:center;
+  padding:22px;
+}
+.modal.show {display:grid}
+
+.modal-card {
+  background:var(--cream);
+  color:var(--ink);
+  width:min(620px,100%);
+  padding:38px;
+  position:relative;
+}
+
+.close {
+  position:absolute;
+  right:18px;
+  top:14px;
+  border:0;
+  background:none;
+  font-size:25px;
+}
+
+.modal-card h3 {
+  font-size:42px;
+  letter-spacing:-.06em;
+  margin:22px 0 10px;
+}
+.modal-card p {
+  line-height:1.65;
+  color:#58635c;
+}
+.modal-note {
+  font:10px var(--mono);
+  color:#7a847c;
+  text-transform:uppercase;
+}
+
+/* WHAT I BRING */
+
+.cap-title {
+  font-size:clamp(50px,6vw,78px);
+  letter-spacing:-.07em;
+  line-height:.98;
+  margin:22px 0 48px;
+}
+
+.cap-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);
+  border-left:1px solid var(--line);
+}
+
+.cap {
+  min-height:190px;
+  padding:25px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:background .25s;
+}
+.cap:hover {background:#e8eadc}
+
+.cap small {
+  font:10px var(--mono);
+  color:#748078;
+}
+.cap h3 {
+  font-size:22px;
+  letter-spacing:-.04em;
+  margin:40px 0 8px;
+}
+.cap p {
+  font-size:12px;
+  color:#667169;
+  line-height:1.5;
+  margin:0;
+}
+
+/* PROCESS */
+
+.process {
+  background:#172820;
+  color:#f5f4ed;
+}
+.process .section-head h2 {color:#f5f4ed}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid #526057;
+  margin-top:70px;
+}
+
+.step {
+  padding:30px 25px 20px 0;
+  border-right:1px solid #526057;
+  margin-right:22px;
+  min-height:225px;
+}
+.step:last-child {border:0}
+.step b {
+  font:12px var(--mono);
+  color:var(--lime);
+}
+.step h3 {
+  font-size:25px;
+  letter-spacing:-.05em;
+  margin:58px 0 12px;
+}
+.step p {
+  font-size:13px;
+  line-height:1.55;
+  color:#bdc8c0;
+}
+
+/* EXPERIENCE */
+
+.experience {
+  background:var(--navy);
+  color:#f5f6f8;
+}
+.experience .section-head h2 {max-width:520px}
+
+.jobs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+  margin-top:42px;
+}
+
+.job {
+  border:1px solid #344052;
+  padding:30px;
+  min-height:205px;
+}
+
+.jobtop {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+.job h3 {
+  font-size:25px;
+  margin:0;
+}
+.job small {
+  font:10px var(--mono);
+  color:#a9b4c4;
+}
+.role {
+  color:var(--lime);
+  margin:12px 0;
+}
+.job p {
+  color:#b7c1cf;
+  font-size:13px;
+  line-height:1.6;
+}
+
+/* CONTACT */
+
+.contact {
+  background:var(--lime);
+  padding-top:110px;
+  padding-bottom:110px;
+}
+
+.contact h2 {
+  font-size:clamp(55px,8vw,105px);
+  line-height:.93;
+  letter-spacing:-.08em;
+  max-width:900px;
+  margin:30px 0;
+}
+
+.contact-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+}
+
+.contact p {
+  max-width:480px;
+  line-height:1.6;
+}
+
+.contact-links {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.contact .btn {
+  background:var(--navy);
+  color:white;
+}
+.contact .btn.alt {
+  background:transparent;
+  color:var(--navy);
+  border:1px solid #778b2f;
+}
+
+/* FOOTER */
+
+footer {
+  background:var(--navy);
+  color:#9eabba;
+  padding:25px 6%;
+  display:flex;
+  justify-content:space-between;
+  font:10px var(--mono);
+  text-transform:uppercase;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s,transform .7s;
+}
+.reveal.visible {
+  opacity:1;
+  transform:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  nav {display:none}
+
+  .hero {
+    grid-template-columns:1fr;
+    padding-top:150px;
+  }
+
+  .deck-wrap {min-height:400px}
+
+  .about {
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .section-head {
+    align-items:start;
+    flex-direction:column;
+  }
+
+  .steps {grid-template-columns:1fr 1fr}
+  .cap-grid {grid-template-columns:1fr 1fr}
+
+  .contact-row {
+    align-items:start;
+    flex-direction:column;
+  }
+}
+
+@media(max-width:600px) {
+  body {cursor:auto}
+  .cursor {display:none}
+
+  header {
+    height:68px;
+    padding:0 20px;
+  }
+
+  .talk {
+    padding:12px;
+    font-size:11px;
+  }
+
+  .hero {
+    padding:125px 22px 55px;
+    min-height:auto;
+  }
+
+  h1 {font-size:58px}
+  .hero-copy {font-size:16px}
+  .deck-wrap {min-height:340px}
+
+  .deck {
+    padding:22px;
+    width:94%;
+  }
+
+  .deck h2 {margin-top:35px}
+
+  .sticker {
+    width:88px;
+    height:88px;
+    font-size:10px;
+    right:-5px;
+  }
+
+  .stats {
+    padding:20px 22px;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+
+  .stat {
+    padding:0 0 12px;
+    border:0;
+  }
+
+  section {padding:80px 22px}
+
+  .about {
+    grid-template-columns:1fr;
+    gap:34px;
+  }
+
+  .about-photo-placeholder {
+    width:min(100%,300px);
+    min-height:280px;
+  }
+
+  .about-heading {font-size:42px}
+  .about-copy {
+    font-size:22px;
+    line-height:1.5;
+  }
+
+  .projects {grid-template-columns:1fr}
+
+  .project {
+    min-height:350px;
+    padding:22px;
+  }
+
+  .project .open {
+    left:22px;
+    bottom:22px;
+  }
+
+  .cap-grid {grid-template-columns:1fr}
+  .cap {min-height:155px}
+
+  .steps {grid-template-columns:1fr}
+
+  .step {
+    min-height:160px;
+    border-right:0;
+    border-bottom:1px solid #526057;
+    margin:0;
+    padding:25px 0;
+  }
+
+  .step h3 {margin:30px 0 10px}
+
+  .jobs {grid-template-columns:1fr}
+
+  .contact h2 {font-size:57px}
+
+  footer {
+    padding:22px;
+    gap:15px;
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<header>
+  <a class="logo" href="#top">TANIYA<span>.</span>G</a>
+
+  <nav>
+    <a href="#hh">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#work">MY WORK</a>
+    <a href="#bring">WHAT I BRING</a>
+    <a href="#process">HOW I WORK</a>
+    <a href="#experience">EXPERIENCE</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+
+  <a class="talk" href="#contact">LET'S TALK ↗</a>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+
+<section class="hero" id="hh">
+
+  <div>
+    <div class="kicker">PRESENTATION DESIGNER · INDIA</div>
+
+    <h1>
+      Good ideas<br>
+      deserve <em>great</em><br>
+      <em>slides.</em>
+    </h1>
+
+    <p class="hero-copy">
+      I turn complex information into clear, thoughtful and engaging
+      presentations — bringing together visual design, business
+      understanding and dependable project delivery.
+    </p>
+
+    <div class="actions">
+      <a class="btn primary" href="#work">Explore my work ↗</a>
+      <a class="btn secondary" href="#about">A little about me</a>
+    </div>
+
+    <div class="hero-tags">
+      POWERPOINT · VISUAL STORYTELLING · CLIENT COLLABORATION
+    </div>
+  </div>
+
+  <div class="deck-wrap">
+    <div class="deck-shadow"></div>
+
+    <div class="deck">
+      <div class="deck-top">
+        <span>STRATEGY / OVERVIEW</span>
+        <span>01 — 08</span>
+      </div>
+
+      <h2>Make the complex<br>feel <span>simple.</span></h2>
+
+      <p>
+        Clear thinking. Strong hierarchy.
+        A story your audience can follow.
+      </p>
+
+      <div class="bars">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <div class="deck-foot">
+        <span>VISUAL STORYTELLING</span>
+        <span>DESIGNED TO LAND</span>
+      </div>
+    </div>
+
+    <div class="sticker">
+      THOUGHTFUL<br>BY DESIGN<br>✳
+    </div>
+  </div>
+
+</section>
+
+<!-- STATS -->
+
+<div class="stats">
+  <div class="stat">
+    <strong>3+ yrs</strong>
+    <small>Presentation & design experience</small>
+  </div>
+  <div class="stat">
+    <strong>2 Organisations</strong>
+    <small>Experience across WNS and JLL</small>
+  </div>
+  <div class="stat">
+    <strong>360°</strong>
+    <small>From brief to final delivery</small>
+  </div>
+  <div class="stat">
+    <strong>1 focus</strong>
+    <small>Make every slide work harder</small>
+  </div>
+</div>
+
+<!-- ABOUT ME -->
+
+<section class="about reveal" id="about">
+
+  <div class="about-visual">
+    <div class="eyebrow">01 / ABOUT ME</div>
+
+    <div class="about-photo-placeholder">
+      <img
+        src="Profile pic_Taniya.png"
+        alt="Taniya Gariya — Presentation Designer"
+      >
+    </div>
+  </div>
+
+  <div class="about-content">
+
+    <h2 class="about-heading">A little about me.</h2>
+
+    <p class="about-copy">
+      I'm Taniya, a presentation designer with over three years
+      of experience at WNS and JLL. I enjoy turning complex
+      information into presentations that are clear, engaging
+      and easy to follow. My work brings together strong slide
+      design, visual storytelling and attention to detail, along
+      with the collaboration and coordination needed to take a
+      project from the first brief to final delivery.
+    </p>
+
+  </div>
+</section>
+
+<!-- SELECTED WORK -->
+
+<section class="work reveal" id="work">
+
+  <div class="eyebrow">02 / MY WORK</div>
+
+  <div class="section-head">
+    <h2>Designing slides.<br>Delivering stories.</h2>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-filter="all">All work</button>
+    <button class="filter" data-filter="pitch">Corporate decks</button>
+    <button class="filter" data-filter="corporate">Business decks</button>
+    <button class="filter" data-filter="data">Animation & Transition</button>
+    <button class="filter" data-filter="infographic">Infographics</button>
+  </div>
+
+  <div class="projects">
+
+    <!-- PROJECT 1 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="pitch"
+      data-title="The big idea — pitch deck"
+      data-kind="PITCH DECK / CONCEPT"
+      data-desc="A concept pitch-deck exploration focused on a confident opening, a clear narrative arc and a memorable close. The visual direction uses bold typography, concise messaging and a consistent slide system.">
+
+      <img class="project-bg"
+        src="Design1.png"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>CORPORATE DECK</span>
+        <span>↗</span>
+      </div>
+
+      <h3>SwiftRoute<br>Logistic<br></h3>
+
+      <p>Concept project · SwiftRoute is a fictional company and all figures are sample data</p>
+
+      <a class="open"
+     href="https://1drv.ms/p/c/03627f793f5bd422/IQAaujBpeqQOSIcS16Gg5-VeAYMWSyq9P_wZ2N4l3R7Z5nQ?e=nAj5P1"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+    <!-- PROJECT 2 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="corporate"
+      data-title="Business overview — corporate deck"
+      data-kind="CORPORATE / CONCEPT"
+      data-desc="A concept corporate presentation built around clean sectioning, strong information hierarchy and a restrained colour system to make a business narrative easier to scan.">
+
+      <img class="project-bg"
+        src="Design2.png"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>BUSINESS DECK</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Zentova<br>Retail and shop</h3>
+
+      <p>Concept project · Zentova is a fictional company and all figures are sample data</p>
+
+      <a class="open"
+     href="https://1drv.ms/p/c/03627f793f5bd422/IQBTIJUdsEeXQ4Ab40iO5tGqAa-Q6ETO0xLF3FrF71CAr7Y?e=fZ7VFO"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+    <!-- PROJECT 3 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="data"
+      data-title="Performance snapshot — data report"
+      data-kind="DATA & REPORTS / CONCEPT"
+      data-desc="A concept report page that turns a dense set of metrics into a more readable story using comparison, grouping, chart hierarchy and focused callouts.">
+
+      <img class="project-bg"
+        src="Transition 1.gif"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>ANIMATION & TRANSITION</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Website<br>Scroll ?</h3>
+
+      <p></p>
+
+     <a class="open"
+     href="https://drive.google.com/file/d/1D3SM0RRJbMxUY9EQ8yeB18OWW8_4mVmr/view?usp=sharing"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+    <!-- PROJECT 4 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="data"
+      data-title="The process — infographic"
+      data-kind="INFOGRAPHIC / CONCEPT"
+      data-desc="A concept infographic translating a multi-step process into a simple visual sequence, with clear labels, connected stages and a deliberate reading path.">
+
+      <img class="project-bg"
+        src="Transition 2.gif"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>ANIMATION & TRANSITION</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Scroll and Zoom.<br>Make it Smooth.</h3>
+
+      <p></p>
+
+      <a class="open"
+     href="https://drive.google.com/file/d/1D3SM0RRJbMxUY9EQ8yeB18OWW8_4mVmr/view?usp=sharing"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+    <!-- PROJECT 5 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="data"
+      data-title="Performance snapshot — data report"
+      data-kind="DATA & REPORTS / CONCEPT"
+      data-desc="A concept report page that turns a dense set of metrics into a more readable story using comparison, grouping, chart hierarchy and focused callouts.">
+
+      <img class="project-bg"
+        src="Transition 3.gif"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>ANIMATION & TRANSITION</span>
+        <span>↗</span>
+      </div>
+
+      <h3>SWOT</h3>
+
+      <p></p>
+
+      <a class="open"
+     href="https://drive.google.com/file/d/12r2Bazw3YeqIRxuZbsvF6qq2AbKyLFKP/view?usp=sharing"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+
+    <!-- PROJECT 6 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="data"
+      data-title="Performance snapshot — data report"
+      data-kind="DATA & REPORTS / CONCEPT"
+      data-desc="A concept report page that turns a dense set of metrics into a more readable story using comparison, grouping, chart hierarchy and focused callouts.">
+
+      <img class="project-bg"
+        src="Transition 4.gif"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>ANIMATION & TRANSITION</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Want to<br>use Morph?</h3>
+
+      <p>Make it spotless.</p>
+
+      <a class="open"
+     href="https://drive.google.com/file/d/14-DqCoTST2n6NnYsE11CrXfD2OGPo9v2/view?usp=sharing"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+
+    <!-- PROJECT 7 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="data"
+      data-title="Performance snapshot — data report"
+      data-kind="DATA & REPORTS / CONCEPT"
+      data-desc="A concept report page that turns a dense set of metrics into a more readable story using comparison, grouping, chart hierarchy and focused callouts.">
+
+      <img class="project-bg"
+        src="Transition 5.gif"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>ANIMATION & TRANSITION</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Photographic<br>Gallery View</h3>
+
+      <p>Want more?</p>
+
+      <a class="open"
+     href="https://drive.google.com/file/d/1f9n3mfUZZGmt1DTxjqLMPMW8QBhe8nac/view?usp=sharing"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+<!-- PROJECT 8 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="data"
+      data-title="Performance snapshot — data report"
+      data-kind="DATA & REPORTS / CONCEPT"
+      data-desc="A concept report page that turns a dense set of metrics into a more readable story using comparison, grouping, chart hierarchy and focused callouts.">
+
+      <img class="project-bg"
+        src="Transition 6.gif"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>ANIMATION & TRANSITION</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Meet the<br>TEAM</h3>
+
+      <p></p>
+
+      <a class="open"
+     href="https://drive.google.com/file/d/1k7eqnnT-eZQPkiMX7vArgbkNcpe4-Id4/view?usp=sharing"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+    <!-- PROJECT 9 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="corporate"
+      data-title="The big idea — pitch deck"
+      data-kind="PITCH DECK / CONCEPT"
+      data-desc="A concept pitch-deck exploration focused on a confident opening, a clear narrative arc and a memorable close. The visual direction uses bold typography, concise messaging and a consistent slide system.">
+
+      <img class="project-bg"
+        src="Design 3.png"
+        alt=""
+        aria-hidden="true"> 
+
+      <div class="project-meta">
+        <span>BUSINESS DECK</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Business Solution</h3>
+
+      <p>A clear story gives a strong idea room to shine.</p>
+
+      <a class="open"
+     href="https://docs.google.com/presentation/d/1XnI0vXFphxhQJ9esFBPweD3pRMFd6eRQ/edit?usp=sharing&ouid=101732469364655295079&rtpof=true&sd=true"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+    <!-- PROJECT 10 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="pitch"
+      data-title="The big idea — pitch deck"
+      data-kind="PITCH DECK / CONCEPT"
+      data-desc="A concept pitch-deck exploration focused on a confident opening, a clear narrative arc and a memorable close. The visual direction uses bold typography, concise messaging and a consistent slide system.">
+
+      <img class="project-bg"
+        src="Design 4.png"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>CORPORATE DECK</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Corporate Presentation</h3>
+
+      <p></p>
+
+      <a class="open"
+     href="https://docs.google.com/presentation/d/12tC3VuHYMESc-SgwNdXa-IJEVHYYfU1X/edit?usp=sharing&ouid=101732469364655295079&rtpof=true&sd=true"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+    <!-- PROJECT 11 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="infographic"
+      data-title="The big idea — pitch deck"
+      data-kind="PITCH DECK / CONCEPT"
+      data-desc="A concept pitch-deck exploration focused on a confident opening, a clear narrative arc and a memorable close. The visual direction uses bold typography, concise messaging and a consistent slide system.">
+
+      <img class="project-bg"
+        src="Design 5.png"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>INFOGRAPHIC</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Pyramid</h3>
+
+      <p></p>
+
+      <a class="open"
+     href="https://docs.google.com/presentation/d/150JJ01FYw4902Dq-wZbOqwrpXkqLMbBf/edit?usp=sharing&ouid=101732469364655295079&rtpof=true&sd=true"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+    <!-- PROJECT 12 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="infographic"
+      data-title="The big idea — pitch deck"
+      data-kind="PITCH DECK / CONCEPT"
+      data-desc="A concept pitch-deck exploration focused on a confident opening, a clear narrative arc and a memorable close. The visual direction uses bold typography, concise messaging and a consistent slide system.">
+
+      <img class="project-bg"
+        src="Design 5.png"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>INFOGRAPHIC</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Timeline</h3>
+
+      <p></p>
+
+      <a class="open"
+     href="https://docs.google.com/presentation/d/1DxuDK2OCpA6WNdKoBbSowtKT1xfcnKeR/edit?usp=sharing&ouid=101732469364655295079&rtpof=true&sd=true"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+    <!-- PROJECT 13 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="infographic"
+      data-title="The big idea — pitch deck"
+      data-kind="PITCH DECK / CONCEPT"
+      data-desc="A concept pitch-deck exploration focused on a confident opening, a clear narrative arc and a memorable close. The visual direction uses bold typography, concise messaging and a consistent slide system.">
+
+      <img class="project-bg"
+        src="Design 5.png"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>INFOGRAPHIC</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Quote</h3>
+
+      <p></p>
+
+      <a class="open"
+     href="https://docs.google.com/presentation/d/13sezfMAF7r9DKwS0ZAcBPBAVCtRjG473/edit?usp=sharing&ouid=101732469364655295079&rtpof=true&sd=true"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+    <!-- PROJECT 14 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="infographic"
+      data-title="The big idea — pitch deck"
+      data-kind="PITCH DECK / CONCEPT"
+      data-desc="A concept pitch-deck exploration focused on a confident opening, a clear narrative arc and a memorable close. The visual direction uses bold typography, concise messaging and a consistent slide system.">
+
+      <img class="project-bg"
+        src="Design 5.png"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>INFOGRAPHIC</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Circle</h3>
+
+      <p></p>
+
+      <a class="open"
+     href="https://docs.google.com/presentation/d/193pHDt4CZGIJGQWlXkYUqRBsdX6U7RD6/edit?usp=sharing&ouid=101732469364655295079&rtpof=true&sd=true"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+    <!-- PROJECT 15 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="infographic"
+      data-title="The big idea — pitch deck"
+      data-kind="PITCH DECK / CONCEPT"
+      data-desc="A concept pitch-deck exploration focused on a confident opening, a clear narrative arc and a memorable close. The visual direction uses bold typography, concise messaging and a consistent slide system.">
+
+      <img class="project-bg"
+        src="Design 5.png"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>INFOGRAPHIC</span>
+        <span>↗</span>
+      </div>
+
+      <h3>List</h3>
+
+      <p></p>
+
+      <a class="open"
+     href="https://docs.google.com/presentation/d/19lt8OGVtjcipB-Sg6iUl_b3VOo13I7m0/edit?usp=sharing&ouid=101732469364655295079&rtpof=true&sd=true"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+    <!-- PROJECT 16 -->
+
+    <article class="project" tabindex="0" role="button"
+      data-type="infographic"
+      data-title="The big idea — pitch deck"
+      data-kind="PITCH DECK / CONCEPT"
+      data-desc="A concept pitch-deck exploration focused on a confident opening, a clear narrative arc and a memorable close. The visual direction uses bold typography, concise messaging and a consistent slide system.">
+
+      <img class="project-bg"
+        src="Design 5.png"
+        alt=""
+        aria-hidden="true">
+
+      <div class="project-meta">
+        <span>INFOGRAPHIC</span>
+        <span>↗</span>
+      </div>
+
+      <h3>Columns</h3>
+
+      <p></p>
+
+      <a class="open"
+     href="https://docs.google.com/presentation/d/1PvHzZ7-3AdEyyZ71THEwrM_TTWkUWldE/edit?usp=sharing&ouid=101732469364655295079&rtpof=true&sd=true"
+     target="_blank"
+     rel="noopener noreferrer">
+     VIEW PROJECT ↗
+  </a>
+    </article>
+
+
+  </div>
+
+  <div class="view-more-wrap">
+    <button class="view-more-btn" id="viewMoreBtn" type="button">
+      VIEW MORE ↓
+    </button>
+  </div>
+</section>
+
+<!-- WHAT I BRING -->
+
+<section class="reveal what-bring" id="bring">
+
+  <div class="eyebrow">03 / WHAT I BRING</div>
+
+  <h2 class="cap-title">
+    Design is the craft.<br>
+    Delivery is the skill.
+  </h2>
+
+  <div class="cap-grid">
+
+    <div class="cap">
+      <small>01 — DESIGN</small>
+      <div>
+        <h3>Slide design</h3>
+        <p>
+          Layouts, typography, colour, alignment and visual
+          consistency that make a deck feel intentional.
+        </p>
+      </div>
+    </div>
+
+    <div class="cap">
+      <small>02 — STORY</small>
+      <div>
+        <h3>Visual storytelling</h3>
+        <p>
+          Turning dense content into a logical flow, with the
+          right emphasis on the message that matters.
+        </p>
+      </div>
+    </div>
+
+    <div class="cap">
+      <small>03 — CLARITY</small>
+      <div>
+        <h3>Infographics & data</h3>
+        <p>
+          Making processes, comparisons and information
+          easier to scan and understand.
+        </p>
+      </div>
+    </div>
+
+    <div class="cap">
+      <small>04 — PEOPLE</small>
+      <div>
+        <h3>Client communication</h3>
+        <p>
+          Clarifying briefs, asking useful questions, sharing
+          progress and responding thoughtfully to feedback.
+        </p>
+      </div>
+    </div>
+
+    <div class="cap">
+      <small>05 — DELIVERY</small>
+      <div>
+        <h3>Project coordination</h3>
+        <p>
+          Managing priorities, timelines and revisions while
+          keeping the work organised and moving.
+        </p>
+      </div>
+    </div>
+
+    <div class="cap">
+      <small>06 — DETAIL</small>
+      <div>
+        <h3>Quality checks</h3>
+        <p>
+          Checking consistency, formatting, alignment and
+          final files before a presentation is delivered.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+
+<section class="process reveal" id="process">
+
+  <div class="eyebrow">04 / HOW I WORK</div>
+
+  <div class="section-head">
+    <h2>From brief<br>to brilliant.</h2>
+  </div>
+
+  <div class="steps">
+
+    <div class="step">
+      <b>STEP 01</b>
+      <h3>Listen & align</h3>
+      <p>
+        Understand the audience, purpose, content, brand
+        and deadline before jumping into design.
+      </p>
+    </div>
+
+    <div class="step">
+      <b>STEP 02</b>
+      <h3>Shape the story</h3>
+      <p>
+        Organise information into a clear sequence and
+        identify where visuals can do the heavy lifting.
+      </p>
+    </div>
+
+    <div class="step">
+      <b>STEP 03</b>
+      <h3>Design & refine</h3>
+      <p>
+        Build the slides, share progress, incorporate
+        feedback and polish the visual details.
+      </p>
+    </div>
+
+    <div class="step">
+      <b>STEP 04</b>
+      <h3>Check & deliver</h3>
+      <p>
+        Review the deck for consistency and accuracy,
+        then deliver a clean, presentation-ready file.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="experience reveal" id="experience">
+
+  <div class="eyebrow">05 / EXPERIENCE</div>
+
+  <div class="section-head">
+    <h2>Built through<br>real teamwork.</h2>
+  </div>
+
+  <div class="jobs">
+
+    <article class="job">
+      <div class="jobtop">
+        <h3>JLL</h3>
+        <small>CURRENT ROLE</small>
+      </div>
+
+      <div class="role">
+        Design Analyst / Presentation Design
+      </div>
+
+      <p>
+        At JLL, my work mainly revolves around creating and editing
+        PowerPoint presentations for different business requirements.
+        I regularly interact with clients and executive stakeholders
+        to understand their requirements, discuss changes and
+        incorporate feedback into presentations. Working on these
+        projects has helped me understand how to manage different
+        requests, coordinate with people, and deliver presentations
+        within timelines. Alongside PowerPoint, I also got the
+        opportunity to learn Adobe InDesign and explore another
+        side of design.
+      </p>
+    </article>
+
+    <article class="job">
+      <div class="jobtop">
+        <h3>WNS</h3>
+        <small>2023 — 2025</small>
+      </div>
+
+      <div class="role">Apprentice → Associate</div>
+
+      <p>
+        WNS is where I started my professional journey in presentation
+        design. I joined as an Apprentice and later moved into the
+        role of Associate. My day-to-day work involved creating and
+        editing PowerPoint presentations, formatting slides, working
+        with layouts, and making sure the content was clear and
+        visually consistent. I also worked on understanding project
+        requirements, incorporating feedback, coordinating with the
+        team, and completing tasks within deadlines. It was where
+        I built my foundation and became more confident in
+        presentation design.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact reveal" id="contact">
+
+  <div class="eyebrow">HAVE A PROJECT IN MIND?</div>
+
+  <h2>
+    Let's make your next presentation make sense.
+  </h2>
+
+  <div class="contact-row">
+
+    <p>
+      Whether you need a pitch deck, a corporate
+      presentation or an extra pair of creative hands
+      for a busy project, I'd love to hear what you want to create.
+    </p>
+
+    <div class="contact-links">
+      <a class="btn" href="mailto:taniyagariya@gmail.com">
+        Email me ↗
+      </a>
+
+      <a class="btn alt" href="#work">
+        Explore selected work ↗
+      </a>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>© 2026 TANIYA GARIYA · PRESENTATION DESIGN</span>
+  <span>MADE WITH CLARITY & A LITTLE CURIOSITY.</span>
+</footer>
+
+<!-- PROJECT POP-UP -->
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+
+  <div class="modal-card">
+
+    <button class="close" aria-label="Close">×</button>
+
+    <div class="modal-note" id="modalKind"></div>
+
+    <h3 id="modalTitle"></h3>
+
+    <p id="modalDesc"></p>
+
+    <div class="modal-note">
+      CONCEPT EXPLORATION — REPLACE WITH APPROVED WORK SAMPLES BEFORE PUBLISHING
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+/* CUSTOM CURSOR — SMOOTHER MOVEMENT */
+
+const cursor = document.querySelector('#cursor');
+
+if (window.matchMedia('(pointer:fine)').matches) {
+
+  document.addEventListener('pointermove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  }, {passive:true});
+
+  document.querySelectorAll('a,button,.project').forEach(el => {
+
+    el.addEventListener('pointerenter', () => {
+      cursor.classList.add('big');
+    });
+
+    el.addEventListener('pointerleave', () => {
+      cursor.classList.remove('big');
+    });
+
+  });
+}
+
+/* PROJECT FILTERS + VIEW MORE */
+
+const filters = document.querySelectorAll('.filter');
+const projects = Array.from(document.querySelectorAll('.project'));
+const viewMoreBtn = document.querySelector('#viewMoreBtn');
+
+const projectsToShow = 4;
+let activeFilter = 'all';
+let showAllProjects = false;
+
+function updateProjects() {
+  const filteredProjects = projects.filter(project => {
+    return activeFilter === 'all' ||
+           project.dataset.type === activeFilter;
+  });
+
+  projects.forEach(project => project.classList.add('hide'));
+
+  const visibleCount = showAllProjects
+    ? filteredProjects.length
+    : projectsToShow;
+
+  filteredProjects.forEach((project, index) => {
+    if (index < visibleCount) {
+      project.classList.remove('hide');
+    }
+  });
+
+  if (filteredProjects.length > projectsToShow) {
+    viewMoreBtn.style.display = 'inline-block';
+    viewMoreBtn.textContent = showAllProjects
+      ? 'VIEW LESS ↑'
+      : 'VIEW MORE ↓';
+  } else {
+    viewMoreBtn.style.display = 'none';
+  }
+}
+
+filters.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filters.forEach(filter => filter.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    showAllProjects = false;
+    updateProjects();
+  });
+});
+
+viewMoreBtn.addEventListener('click', () => {
+  showAllProjects = !showAllProjects;
+  updateProjects();
+});
+
+updateProjects();
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+
+  });
+
+}, {threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
